@@ -114,6 +114,35 @@ After completing all steps, `intersection.txt` will contain the tokens represent
 - **Cryptographic data**: Base64-encoded binary data
 - **Keys**: Base64-encoded for portability
 
+### Email Normalization
+
+Before processing, all email addresses are normalized to ensure consistent matching. The normalization process includes:
+
+#### Standard Normalization (All Email Providers)
+
+- **Trimming**: Removes leading and trailing whitespace
+- **Case conversion**: Converts to lowercase
+
+#### Gmail-Specific Normalization
+
+For Gmail addresses (`@gmail.com` and `@googlemail.com`), additional normalization is applied:
+
+- **Dot removal**: All dots (`.`) are removed from the username portion
+- **Plus addressing**: Everything after the first plus sign (`+`) in the username is removed
+- **Domain standardization**: `@googlemail.com` addresses are converted to `@gmail.com`
+
+#### Examples
+
+| Original Email                  | Normalized Email    |
+| ------------------------------- | ------------------- |
+| `John.Doe+newsletter@gmail.com` | `johndoe@gmail.com` |
+| `j.o.h.n@googlemail.com`        | `john@gmail.com`    |
+| `user+tag1+tag2@gmail.com`      | `user@gmail.com`    |
+| `User@Example.Com`              | `user@example.com`  |
+| `spaced@domain.org`             | `spaced@domain.org` |
+
+This normalization ensures that Gmail aliases are treated as equivalent, improving the accuracy of intersection detection while maintaining privacy.
+
 ## Example
 
 With the provided sample data:

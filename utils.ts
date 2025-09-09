@@ -3,7 +3,27 @@ import { readFile, stat, writeFile } from "fs/promises";
 import { keyFileName, suite } from "./constants";
 
 export function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase();
+  const trimmedEmail = email.trim().toLowerCase();
+
+  // Check if it's a Gmail address
+  const [username, domain] = trimmedEmail.split("@");
+  if (!domain || !username) return trimmedEmail;
+
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    // Gmail-specific normalization:
+    // 1. Remove dots from username
+    // 2. Remove everything after + (including the +)
+    let normalizedUsername = username.replace(/\./g, "");
+    const plusIndex = normalizedUsername.indexOf("+");
+    if (plusIndex !== -1) {
+      normalizedUsername = normalizedUsername.substring(0, plusIndex);
+    }
+
+    // Always use gmail.com as the domain (googlemail.com is an alias)
+    return `${normalizedUsername}@gmail.com`;
+  }
+
+  return trimmedEmail;
 }
 
 export async function generatePrivateKey() {
