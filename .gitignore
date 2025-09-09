@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+yarn-error.log
+npm-debug.log*
+
+# TypeScript build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Runtime files
+*.log
+
+# Cryptographic keys and sensitive data
+server_key.key
+public_key.txt
+
+# Protocol intermediate files
+evaluation_request.txt
+evaluation.txt
+finalization_data.txt
+client_tokens.txt
+
+# Results
+intersection.txt
+
+# Email lists (uncomment if you want to keep example data in repo)
+# client_emails.txt
+# server_emails.txt
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
